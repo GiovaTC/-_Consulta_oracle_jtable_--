@@ -97,6 +97,89 @@ public class ConsultaOracleGUI extends JFrame
         add(panelPrincipal);
     }
 
-    private void consultarRegistros() {
-    }
+    private void consultarRegistros()
+    {
+        btnConsultar.setEnabled(false);
+        lblEstado.setText("CONSULTANDO oracle! ..");
+
+        modelo.setRowCount(0);
+
+        SwingWorker<Integer, Object[]> worker = new SwingWorker<>()
+        {
+            @Override
+            protected  Integer doInBackground() throws Exception
+            {
+                String sql = """
+                        SELECT ID, NOMBRE, CORREO FROM PERSONAS ORDER BY ID FETCH FIRST 10 ROWS ONLY
+                        """;
+
+                int contador = 0;
+
+                try (
+                        Connection conexion = ConexionOracle.conectar();
+
+                        PreparedStatement ps = conexion.prepareStatement(sql);
+
+                        ResultSet rs = ps.executeQuery()
+
+                ) {
+                    while (rs.next())
+                    {
+                        Object[] fila = {
+                                rs.getInt("ID"),
+                                rs.getString("NOMBRE"),
+                                rs.getString("CORREO")
+                        };
+
+                        publish(fila);
+                        contador++;
+                    }
+                }
+
+                return contador;
+            }
+
+            @Override
+            protected void process(java.util.List<Object[]> filas)
+            {
+                for (Object[] fila : filas)
+                {
+                    modelo.addRow(fila);
+                }
+            }
+
+            @Override
+            protected void done()
+            {
+                try {
+                    int total = get();
+                    lblEstado.setText("registros ENCONTRADOS: " + total);
+
+                    if (total == 0)
+                    {
+                        JOptionPane.showMessageDialog(ConsultaOracleGUI.this, "NO existen registros en la tabla!");
+                    }
+                } catch (Exception ex) {
+                    Throwable causa = ex.getCause();
+
+                    String mensaje = causa != null
+                            ? causa.getMessage()
+                            : ex.getMessage();
+
+                    lblEstado.setText("Error en la consulta");
+
+                    JOptionPane.showMessageDialog(
+                            ConsultaOracleGUI.this,
+                            "Error al consultar Oracle:\n" + mensaje,
+                            "Error",
+                            JOptionPane.ERROR_MESSAGE
+                    );
+                } finally {
+                    btnConsultar.setEnabled(true);
+                }
+            }
+        };
+
+        worker.execute();
+    }   
 }
