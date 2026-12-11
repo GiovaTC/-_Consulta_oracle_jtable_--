@@ -183,7 +183,7 @@ public class ConsultaOracleGUI extends JFrame
         worker.execute();
     }
 
-    public static void main(String[] args)
+    public static void main(String[] args) // principal .
     {
         SwingUtilities.invokeLater(() -> {
             ConsultaOracleGUI ventana = new ConsultaOracleGUI();
