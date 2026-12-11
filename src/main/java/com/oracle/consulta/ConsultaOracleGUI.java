@@ -1,17 +1,102 @@
 package com.oracle.consulta;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class ConsultaOracleGUI {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+public class ConsultaOracleGUI extends JFrame
+{
+    private JTable tabla;
+    private DefaultTableModel modelo;
+    private JButton btnConsultar;
+    private JLabel lblEstado;
+
+    public ConsultaOracleGUI()
+    {
+        setTitle("Consulta de registros - Oracle 19c");
+        setSize(850, 500);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        inicializarComponentes();   
+    }
+
+    private void inicializarComponentes() 
+    {
+        JPanel panelPrincipal =
+                new JPanel(new BorderLayout(10, 10));
+
+        panelPrincipal.setBorder(
+                BorderFactory.createEmptyBorder(20, 20, 20, 20)
+        );
+
+        // Título
+        JLabel titulo = new JLabel(
+                "CONSULTA DE REGISTROS ORACLE",
+                SwingConstants.CENTER
+        );
+
+        titulo.setFont(
+                new Font("Arial", Font.BOLD, 22)
+        );
+
+        panelPrincipal.add(titulo, BorderLayout.NORTH);
+
+        // Modelo de la tabla
+        modelo = new DefaultTableModel(
+                new String[]{"ID", "NOMBRE", "CORREO"}, 0
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        tabla = new JTable(modelo);
+        tabla.setRowHeight(28);
+
+        tabla.getTableHeader().setFont(
+                new Font("Arial", Font.BOLD, 14)
+        );
+
+        JScrollPane scroll = new JScrollPane(tabla);
+
+        panelPrincipal.add(scroll, BorderLayout.CENTER);
+
+        // Panel inferior
+        JPanel panelInferior =
+                new JPanel(new FlowLayout());
+
+        btnConsultar = new JButton("Consultar registros");
+
+        btnConsultar.setFont(
+                new Font("Arial", Font.BOLD, 14)
+        );
+
+        btnConsultar.setPreferredSize(
+                new Dimension(200, 40)
+        );
+
+        btnConsultar.addActionListener(
+                e -> consultarRegistros()
+        );
+
+        lblEstado = new JLabel("Esperando consulta...");
+
+        panelInferior.add(btnConsultar);
+        panelInferior.add(lblEstado);
+
+        panelPrincipal.add(
+                panelInferior,
+                BorderLayout.SOUTH
+        );
+
+        add(panelPrincipal);
+    }
+
+    private void consultarRegistros() {
     }
 }

@@ -15,5 +15,5 @@ public class ConexionOracle {
     public static Connection conectar() throws SQLException
     {
         return DriverManager.getConnection(URL, USER, PASSWORD);
-    }   
+    }
 }
