@@ -2,6 +2,8 @@ ConsultaOracleJTable:
 
 <img width="1254" height="1254" alt="image" src="https://github.com/user-attachments/assets/795b899a-db60-41b2-baf9-69e7ab0d44c8" />
 
+<img width="2557" height="1079" alt="image" src="https://github.com/user-attachments/assets/f5d249ab-5512-46b4-a48f-a63dbcd5e405" />
+  
 ```
 
 Aplicación de escritorio desarrollada en Java 21, Swing,
