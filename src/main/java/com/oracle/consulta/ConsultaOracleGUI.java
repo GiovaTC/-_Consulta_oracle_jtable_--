@@ -181,5 +181,14 @@ public class ConsultaOracleGUI extends JFrame
         };
 
         worker.execute();
-    }   
+    }
+
+    public static void main(String[] args)
+    {
+        SwingUtilities.invokeLater(() -> {
+            ConsultaOracleGUI ventana = new ConsultaOracleGUI();
+
+            ventana.setVisible(true);
+        });
+    }
 }
